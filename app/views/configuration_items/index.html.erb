@@ -1,0 +1,49 @@
+<% content_for :title, "Configuration items" %>
+
+<h1>Configuration items</h1>
+
+<div>
+  <%= form_with url: configuration_items_path, method: :get, local: true do |f| %>
+    <label>Env:</label>
+    <%= f.select :env, options_for_select(ConfigurationItem.envs.keys, params[:env]), include_blank: true %>
+
+    <label>Type:</label>
+    <%= f.select :kind, options_for_select(ConfigurationItem.kinds.keys, params[:kind]), include_blank: true %>
+
+    <label>Status:</label>
+    <%= f.select :status, options_for_select(ConfigurationItem.statuses.keys, params[:status]), include_blank: true %>
+
+    <%= submit_tag 'Filter' %>
+  <% end %>
+</div>
+
+<table>
+  <thead><tr><th>Name</th><th>Kind</th><th>Status</th><th>Env</th><th></th></tr></thead>
+  <tbody>
+    <% @configuration_items.each do |ci| %>
+      <tr>
+        <td><%= link_to ci.name, ci %></td>
+        <td><%= ci.kind %></td>
+        <td><%= ci.status %></td>
+        <td><%= ci.env %></td>
+        <td>
+          <% if current_user&.admin? %>
+            <%= link_to "Edit", edit_configuration_item_path(ci) %> |
+            <%= button_to "Delete",
+                  configuration_item_path(ci),
+                  method: :delete,
+                  form: { style: "display:inline" },
+                  data: { confirm: "Are you sure?" } %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<% if current_user&.admin? %>
+  <%= link_to 'New CI', new_configuration_item_path %> |
+  <%= link_to "Back to Dashboard", dashboard_path %>
+<% end %>

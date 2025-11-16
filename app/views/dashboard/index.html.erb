@@ -1,0 +1,28 @@
+<h1>Dashboard</h1>
+
+<p>Total CIs: <%= ConfigurationItem.count %></p>
+
+<h2>By type</h2>
+<ul>
+  <% ConfigurationItem.group(:kind).count.each do |kind, count| %>
+    <li><%= kind %>: <%= count %></li>
+  <% end %>
+</ul>
+
+<h2>By status</h2>
+<ul>
+  <% ConfigurationItem.group(:status).count.each do |status, count| %>
+    <li><%= status %>: <%= count %></li>
+  <% end %>
+</ul>
+
+<hr>
+
+<h2>Configuration Items</h2>
+
+<%= link_to "View all CIs", configuration_items_path %>
+
+<% if current_user&.admin? %>
+  |
+  <%= link_to "Create new CI", new_configuration_item_path %>
+<% end %>

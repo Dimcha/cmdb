@@ -1,0 +1,24 @@
+<h1><%= @configuration_item.name %></h1>
+<p>Type: <%= @configuration_item.kind %> | Status: <%= @configuration_item.status %> | Env: <%= @configuration_item.env %></p>
+
+<h2>Relationships</h2>
+<h3>Depends on:</h3>
+<%= dependency_tree(@configuration_item) %>
+
+<h3>Used by:</h3>
+<%= reverse_dependency_tree(@configuration_item) %>
+
+<% if current_user&.admin? %>
+  <h3>Add Relationship</h3>
+  <%= form_with url: relationships_path, method: :post do |f| %>
+    <%= hidden_field_tag :source_id, @configuration_item.id %>
+    <%= select_tag :target_id, options_from_collection_for_select(ConfigurationItem.where.not(id: @configuration_item.id), :id, :name) %>
+    <%= submit_tag 'Link' %>
+  <% end %>
+<% end %>
+
+<br>
+
+<div>
+  <%= link_to "Back to configuration items", configuration_items_path %>
+</div>
