@@ -1,4 +1,4 @@
-# CMDB (Luminor Assignment)
+# CMDB
 ## Versions
 - Ruby  - 3.3.0
 - Rails - 7.2.3
